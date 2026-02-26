@@ -1,0 +1,18 @@
+# Render.com — backend MINIAPP Stars Shop
+# В панели Render: Root Directory = main_miniapp/backend (или подключить репо из папки main_miniapp)
+# Переменные: ADMIN_IDS, CORS_ORIGINS (опционально), STAR_PRICES (опционально)
+
+services:
+  - type: web
+    name: miniapp-stars-api
+    runtime: docker
+    dockerfilePath: Dockerfile
+    rootDirectory: main_miniapp/backend
+    envVars:
+      - key: DB_PATH
+        value: /app/data/main_miniapp.db
+    # Persistent disk (платный план): раскомментировать и добавить в панели
+    # disk:
+    #   name: miniapp-data
+    #   mountPath: /app/data
+    #   sizeGB: 1

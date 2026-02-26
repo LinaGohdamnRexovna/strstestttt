@@ -1,0 +1,648 @@
+/* Референс: Starsgram Mini App — тёмная тема, акцент #8774e1 */
+:root {
+  --color-bg: #212121;
+  --color-bg-secondary: #0f0f0f;
+  --color-text: #ffffff;
+  --color-hint: #aaaaaa;
+  --color-link: #8774e1;
+  --color-button: #8774e1;
+  --color-button-text: #ffffff;
+  --color-header-bg: #212121;
+  --color-section-bg: #212121;
+  --color-section-header: #aaaaaa;
+  --color-destructive: #e53935;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background: var(--tg-theme-bg-color, var(--color-bg));
+  color: var(--tg-theme-text-color, var(--color-text));
+  min-height: 100dvh;
+}
+
+#root {
+  min-height: 100dvh;
+  padding: 0;
+  padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+}
+
+/* Контейнер под телефон: как в референсе max-width 420px */
+.app {
+  max-width: 420px;
+  width: 100%;
+  margin: 0 auto;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+/* Верхняя полоса (как в референсе) */
+.screen-header {
+  background: var(--tg-theme-header-bg-color, var(--color-header-bg));
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.screen-header h1,
+.screen-header h2 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.screen .back,
+.screen .lang {
+  padding: 8px 12px;
+  font-size: 14px;
+  border-radius: 20px;
+  border: none;
+  background: transparent;
+  color: var(--tg-theme-link-color, var(--color-link));
+  cursor: pointer;
+}
+
+.screen .back:hover,
+.screen .lang:hover {
+  background: rgba(135, 116, 225, 0.15);
+}
+
+/* Контент — блоки с отступами под телефон */
+.screen-content {
+  padding: 12px 16px 20px;
+}
+
+/* Секция с заголовком (как в референсе: Сервисы, Игры, NFT-подарки) */
+.section {
+  margin-bottom: 24px;
+}
+
+.section-title {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--tg-theme-hint-color, var(--color-section-header));
+  margin: 0 0 12px 0;
+  padding: 0 2px;
+}
+
+.screen h2,
+.screen h3 {
+  margin-top: 0;
+  margin-bottom: 12px;
+  font-size: 1rem;
+  color: var(--tg-theme-hint-color, var(--color-section-header));
+  font-weight: 500;
+}
+
+/* Баланс — выделенный блок */
+.balance-block {
+  background: var(--tg-theme-secondary-bg-color, var(--color-bg-secondary));
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.balance-block .balance {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--tg-theme-text-color, var(--color-text));
+}
+
+.balance-block .label {
+  font-size: 0.85rem;
+  color: var(--tg-theme-hint-color, var(--color-hint));
+  margin-bottom: 4px;
+}
+
+/* Меню — пункты как карточки/секции */
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.menu-item {
+  display: block;
+  width: 100%;
+  padding: 14px 16px;
+  font-size: 16px;
+  border-radius: 12px;
+  border: none;
+  background: var(--tg-theme-secondary-bg-color, var(--color-bg-secondary));
+  color: var(--tg-theme-text-color, var(--color-text));
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.menu-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.menu-item.primary {
+  background: var(--tg-theme-button-color, var(--color-button));
+  color: var(--tg-theme-button-text-color, var(--color-button-text));
+  text-align: center;
+  font-weight: 500;
+}
+
+.menu-item.lang {
+  background: transparent;
+  color: var(--tg-theme-link-color, var(--color-link));
+  font-size: 14px;
+}
+
+/* Блок формы (шаги покупки) */
+.form-block {
+  background: var(--color-bg-secondary);
+  border-radius: 14px;
+  padding: 18px 16px;
+  margin-bottom: 16px;
+}
+
+.form label {
+  display: block;
+  margin-top: 12px;
+  margin-bottom: 4px;
+  font-size: 0.9rem;
+  color: var(--tg-theme-hint-color, var(--color-hint));
+}
+
+.form input {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--tg-theme-secondary-bg-color, var(--color-bg-secondary));
+  color: inherit;
+}
+
+.form input::placeholder {
+  color: var(--color-hint);
+}
+
+.form .methods {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.form .methods button {
+  flex: 1;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: var(--color-bg-secondary);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.form .methods button.active {
+  border-color: var(--color-button);
+  background: rgba(135, 116, 225, 0.2);
+  color: var(--color-link);
+}
+
+.form button[type="button"]:not(.back):not(.lang) {
+  width: 100%;
+  padding: 14px 16px;
+  font-size: 16px;
+  border-radius: 12px;
+  border: none;
+  background: var(--tg-theme-button-color, var(--color-button));
+  color: var(--tg-theme-button-text-color, var(--color-button-text));
+  cursor: pointer;
+  font-weight: 500;
+  margin-top: 16px;
+}
+
+.form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.error {
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  background: var(--color-destructive);
+  color: #fff;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.error button {
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.profile p {
+  margin: 8px 0;
+  color: var(--tg-theme-hint-color, var(--color-hint));
+}
+
+.profile p strong {
+  color: var(--tg-theme-text-color, var(--color-text));
+}
+
+.purchases {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.order-result {
+  margin-top: 16px;
+  padding: 16px;
+  background: var(--tg-theme-secondary-bg-color, var(--color-bg-secondary));
+  border-radius: 12px;
+}
+
+.order-result code {
+  font-size: 12px;
+  word-break: break-all;
+  color: var(--color-hint);
+}
+
+.order-result a {
+  color: var(--tg-theme-link-color, var(--color-link));
+}
+
+.test-mode {
+  font-size: 0.9rem;
+  color: var(--color-hint);
+  margin-top: 8px;
+}
+
+.prices-table {
+  width: 100%;
+  margin: 12px 0;
+  border-collapse: collapse;
+}
+
+.prices-table th,
+.prices-table td {
+  padding: 10px 8px;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--color-text);
+}
+
+.prices-table th {
+  font-size: 0.85rem;
+  color: var(--color-hint);
+  font-weight: 500;
+}
+
+.prices-table input {
+  width: 100%;
+  padding: 8px 10px;
+  font-size: 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--color-bg-secondary);
+  color: inherit;
+}
+
+/* Нижняя панель (референс: кнопки внизу) */
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--tg-theme-secondary-bg-color, var(--color-bg-secondary));
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.bottom-bar .btn-primary {
+  width: 100%;
+  padding: 14px 16px;
+  font-size: 16px;
+  border-radius: 12px;
+  border: none;
+  background: var(--tg-theme-button-color, var(--color-button));
+  color: var(--tg-theme-button-text-color, var(--color-button-text));
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.order-result .btn-primary,
+.order-result button[type="button"] {
+  margin-top: 12px;
+}
+
+.hint {
+  color: var(--tg-theme-hint-color, var(--color-hint));
+  font-size: 0.95rem;
+}
+
+/* Нижняя навигация (Starsgram-style) — ширина как у контейнера */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 420px;
+  height: calc(64px + env(safe-area-inset-bottom, 0px));
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: rgb(15, 15, 15);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 0 8px;
+  border-radius: 16px 16px 0 0;
+  z-index: 100;
+}
+
+.bottom-nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px 4px;
+  border: none;
+  background: transparent;
+  color: var(--color-hint);
+  font-size: 11px;
+  cursor: pointer;
+  border-radius: 12px;
+  transition: background 0.15s, color 0.15s;
+}
+
+.bottom-nav-item:hover {
+  color: var(--color-text);
+}
+
+.bottom-nav-item.active {
+  color: var(--color-link);
+  background: rgba(135, 116, 225, 0.15);
+}
+
+.bottom-nav-item .icon {
+  font-size: 22px;
+  line-height: 1;
+}
+
+/* Профиль-полоска сверху (референс) */
+.profile-strip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  margin-bottom: 8px;
+}
+
+.profile-strip-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--color-bg-secondary);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  flex-shrink: 0;
+}
+
+.profile-strip-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.profile-strip-name {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-text);
+  margin: 0 0 2px 0;
+}
+
+.profile-strip-username {
+  font-size: 0.9rem;
+  color: var(--color-hint);
+  margin: 0;
+}
+
+.profile-strip-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.profile-strip-actions button {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--color-hint);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.profile-strip-actions button:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--color-text);
+}
+
+.profile-strip-actions button.admin-link {
+  width: auto;
+  padding: 0 10px;
+  font-size: 12px;
+  color: var(--color-link);
+}
+
+/* Карточка-действие с стрелкой (За покупками / Вывести) */
+.action-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 16px 18px;
+  margin-bottom: 10px;
+  border-radius: 14px;
+  border: none;
+  background: var(--color-button);
+  color: var(--color-button-text);
+  font-size: 16px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.action-card:hover {
+  opacity: 0.95;
+}
+
+.action-card.secondary {
+  background: var(--color-bg-secondary);
+  color: var(--color-text);
+}
+
+.action-card .arrow {
+  font-size: 18px;
+  opacity: 0.9;
+}
+
+/* Кошелёк на главной */
+.wallet-block {
+  background: var(--color-bg-secondary);
+  border-radius: 14px;
+  padding: 20px 18px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.wallet-block .amount {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin: 0 0 4px 0;
+}
+
+.wallet-block .label {
+  font-size: 0.9rem;
+  color: var(--color-hint);
+  margin: 0;
+}
+
+/* Сетка карточек 2 колонки (как на референсе: Купить/Продать звезды) */
+.cards-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+/* Блок-карточка в сетке: тёмный фон, заголовок + подзаголовок, иконка */
+.block-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  min-height: 88px;
+  padding: 14px 12px;
+  border-radius: 14px;
+  border: none;
+  background: var(--color-bg-secondary);
+  color: var(--color-text);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s;
+  position: relative;
+}
+
+.block-card:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.block-card .block-card-title {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 2px 0;
+  color: inherit;
+}
+
+.block-card .block-card-sub {
+  font-size: 0.8rem;
+  color: var(--color-hint);
+  margin: 0;
+}
+
+.block-card .block-card-icon {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  font-size: 20px;
+  opacity: 0.9;
+}
+
+.block-card .block-card-check {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  font-size: 16px;
+  opacity: 0.7;
+}
+
+/* Профиль: большая карточка кошелька + две кнопки столбиком */
+.profile-wallet-block {
+  background: var(--color-bg-secondary);
+  border-radius: 14px;
+  padding: 24px 18px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.profile-wallet-block .amount {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin: 0 0 4px 0;
+}
+
+.profile-wallet-block .label {
+  font-size: 0.9rem;
+  color: var(--color-hint);
+  margin: 0;
+}
+
+.profile-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.profile-actions .action-card {
+  margin-bottom: 0;
+}
+
+/* Карточка покупки в списке */
+.purchase-card {
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  background: var(--color-bg-secondary);
+  border-radius: 12px;
+  font-size: 0.95rem;
+  list-style: none;
+}
+
+.purchase-card:last-child {
+  margin-bottom: 0;
+}
+
+/* Плейсхолдер пустой истории */
+.history-placeholder {
+  padding: 24px 16px;
+  text-align: center;
+  background: var(--color-bg-secondary);
+  border-radius: 12px;
+  color: var(--color-hint);
+  font-size: 0.9rem;
+  margin: 0;
+}

@@ -1,0 +1,29 @@
+# Референсы и локальные материалы — не коммитить
+-reference_for_miniapp/
+reference_for_miniapp/
+*-reference*/
+
+# Секреты и окружение
+.env
+main_miniapp/.env
+**/.env
+
+# Backend
+main_miniapp/backend/venv/
+main_miniapp/backend/__pycache__/
+main_miniapp/backend/*.db
+**/__pycache__/
+*.db
+
+# Frontend
+main_miniapp/frontend/node_modules/
+main_miniapp/frontend/dist/
+**/node_modules/
+**/dist/
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
