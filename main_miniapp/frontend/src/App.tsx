@@ -98,8 +98,7 @@ function App(): React.ReactElement {
         <HomeScreen
           lang={lang}
           profile={profile}
-          isAdmin={isAdmin}
-          onProfile={() => setScreen("profile")}
+          isAdmin={!!isAdmin}
           onBuy={() => setScreen("buy")}
           onPurchases={() => setScreen("purchases")}
           onAdmin={() => setScreen("admin")}
@@ -131,7 +130,6 @@ function App(): React.ReactElement {
         <BuyStarsScreen
           lang={lang}
           user={user}
-          profile={profile}
           isAdmin={!!isAdmin}
           onBack={() => setScreen("home")}
           onLang={switchLang}
@@ -185,7 +183,6 @@ function HomeScreen({
   lang,
   profile,
   isAdmin,
-  onProfile,
   onBuy,
   onPurchases,
   onAdmin,
@@ -194,7 +191,6 @@ function HomeScreen({
   lang: Lang
   profile: Profile | null
   isAdmin: boolean
-  onProfile: () => void
   onBuy: () => void
   onPurchases: () => void
   onAdmin: () => void
@@ -351,7 +347,6 @@ function PurchasesScreen({
 function BuyStarsScreen({
   lang,
   user,
-  profile,
   isAdmin,
   onBack,
   onLang,
@@ -359,7 +354,6 @@ function BuyStarsScreen({
 }: {
   lang: Lang
   user: User
-  profile: Profile | null
   isAdmin: boolean
   onBack: () => void
   onLang: () => void
